@@ -53,35 +53,62 @@ public class MainConsole {
         String a = args[0];
         return a.equals("-demo") || a.equals("--demo") || a.equals("\u2013demo");
     }
-
+    
+// Méthode principale permettant de lancer le jeu
     public static void main(String[] args) {
+        
+// Création d'une combinaison secrète fixe en mode démo
+ // Sinon, la combinaison est générée aléatoirement
+        
         Combinaison secret = estDemo(args) ? new Combinaison("RBRV")
                 : Combinaison.tirer(new Random());
+        
+// Création d'une nouvelle partie
         Partie partie = new Partie(secret);
+        
+// Permet de récupérer les saisies du joueur       
         Scanner clavier = new Scanner(System.in);
+        
+// Boucle principale du jeu
 
         while (true) {
             System.out.println();
+            
+// Affichage du plateau et du nombre d'essais utilisés
             afficherPlateau(partie);
             System.out.println("Essais utilisés : " + partie.getNombreEssais() + " / " + Partie.MAX_ESSAIS);
 
+// Vérification si la partie est terminée
+
             if (partie.estTerminee()) {
+                
+ // Affichage du message de victoire ou de défaite
                 if ("gagnee".equals(partie.getEtat())) {
                     System.out.println("Victoire en " + partie.getNombreEssais() + " essai(s) !");
                 } else {
                     System.out.println("Perdu : les " + Partie.MAX_ESSAIS + " essais sont épuisés.");
                 }
+                
+ // Révélation de la combinaison secrète
+ 
                 System.out.println("Secret : " + partie.getSecretRevele());
+ // Sortie de la boucle principale
                 break;
             }
-
+// Affichage des couleurs disponibles
             System.out.println("Couleurs : R B V J O M");
             System.out.print("Entrez quatre couleurs : ");
-            if (!clavier.hasNextLine()) {      // entrée fermée : on s'arrête proprement
+            
+// Arrêt du jeu si l'entrée clavier est fermée
+            if (!clavier.hasNextLine()) {      
                 System.out.println();
                 break;
             }
+// Récupération de la proposition du joueur
             String saisie = clavier.nextLine();
+           
+// Vérification de la validité de la proposition
+// Si elle est incorrecte, on affiche un message d'erreur
             if (!partie.proposer(saisie)) {
                 System.out.println("Entrez quatre couleurs parmi R, B, V, J, O, M");
             }
