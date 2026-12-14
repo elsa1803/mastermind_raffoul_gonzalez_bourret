@@ -1,5 +1,7 @@
-package mastermind.console;
+// projet final réalisé par Elsa Gonzalez, Edmond Raffoul et Hortense Bourret
 
+package mastermind.console;
+ 
 
 // explication : importation des classes necessaires au fonctionnement du jeu 
 
