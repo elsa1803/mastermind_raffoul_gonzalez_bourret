@@ -1,5 +1,9 @@
 package mastermind.console;
 
+
+// explication : importation des classes necessaires au fonctionnement du jeu 
+
+
 import java.util.Random;
 import java.util.Scanner;
 import mastermind.modele.Combinaison;
@@ -8,30 +12,42 @@ import mastermind.modele.Partie;
 
 public class MainConsole {
 
-    /** Une ligne du tableau ; essai == null pour une ligne disponible. */
+//permet d'afficher une ligne plateau du jeu 
     static void afficherLigne(int numero, Essai essai) {
         StringBuilder prop = new StringBuilder();
         String bp = "-";
         String mp = "-";
         
+        // affichage des quatres couleurs de la propositions 
+        // si aucun essai effectuée on affiche des points 
+        
         for (int i = 0; i < 4; i++) {
             prop.append(essai == null ? "." : essai.getProposition().couleurA(i));
             if (i < 3) prop.append(' ');
         }
+        // recuperation du nombre de pions bien placé et mal placé 
         if (essai != null) {
             bp = String.valueOf(essai.getResultat().getBienPlaces());
             mp = String.valueOf(essai.getResultat().getMalPlaces());
         }
+        
+        //affichage de la ligne avec les resultat de l'essai
+        
         System.out.printf("%-6d %-12s %-3s %-3s%n", numero, prop, bp, mp);
     }
-
+// permet d'afficher l'ensemble du plateau dans la console
+    
     public static void afficherPlateau(Partie partie) {
         System.out.printf("%-6s %-12s %-3s %-3s%n", "Essai", "Proposition", "BP", "MP");
+        
+//parcours de toute les lignes du plateau 
+        
         for (int i = 0; i < Partie.MAX_ESSAIS; i++) {
             afficherLigne(i + 1, i < partie.getNombreEssais() ? partie.getEssai(i) : null);
         }
     }
 
+    //verification de l'activation du mode demonstration 
     private static boolean estDemo(String[] args) {
         if (args.length == 0) return false;
         String a = args[0];
