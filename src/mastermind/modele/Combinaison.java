@@ -2,7 +2,9 @@ package mastermind.modele;  // La classe est dans le package "modele" (la logiqu
 
 import java.util.Random; // Pour tirer des nombres au hasard
 
-/** Quatre pions ordonnés. Valeur immuable : attributs private final. */public class Combinaison {
+/** Quatre pions ordonnés. Valeur immuable : attributs private final. */
+
+public class Combinaison {
 
 public static final String COULEURS = "RBVJOM"; // Les 6 couleurs possibles (constante)
    private final String code; // Les 4 couleurs de cette combinaison, ex : "RBVJ"
